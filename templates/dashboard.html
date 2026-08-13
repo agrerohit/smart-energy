@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>SmartEnergy AI Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>⚡ SmartEnergy AI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+    </div>
+
+</nav>
+
+
+<div class="dashboard">
+
+    <h1>Energy Dashboard</h1>
+
+    <p class="subtitle">
+        Overview of your AI-based energy consumption predictions
+    </p>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Predictions</h3>
+            <h2>{{ total_predictions }}</h2>
+        </div>
+
+
+        <div class="card">
+            <h3>Average Consumption</h3>
+            <h2>{{ avg_consumption }} Wh</h2>
+        </div>
+
+
+        <div class="card">
+            <h3>Average Cost</h3>
+            <h2>₹{{ avg_cost }}</h2>
+        </div>
+
+
+        <div class="card">
+            <h3>Highest Consumption</h3>
+            <h2>{{ max_consumption }} Wh</h2>
+        </div>
+
+    </div>
+
+
+    <div class="chart-box">
+
+        <h2>Recent Energy Predictions</h2>
+
+        <div class="chart">
+
+            {% for item in recent_predictions %}
+
+            <div class="bar-container">
+
+                <div class="bar"
+                     style="height: {{ (item[1] / max_consumption * 200) if max_consumption else 10 }}px;">
+                </div>
+
+                <span>{{ "%.0f"|format(item[1]) }}</span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-info">
+
+        <h2>🤖 About SmartEnergy AI</h2>
+
+        <p>
+            SmartEnergy AI uses a Machine Learning model to estimate
+            household appliance energy consumption based on environmental
+            and energy-related conditions.
+        </p>
+
+        <p>
+            The system stores prediction results so that users can
+            review their previous energy predictions and understand
+            consumption patterns.
+        </p>
+
+    </div>
+
+</div><div class="dashboard-info">
+    <h2>💡 AI Energy Insights</h2>
+
+    {% if max_consumption > 350 %}
+        <h3>⚠️ High Energy Consumption</h3>
+        <p>
+            Your highest predicted consumption is
+            <strong>{{ max_consumption }} Wh</strong>.
+            Consider reducing unnecessary appliance usage
+            to improve energy efficiency.
+        </p>
+
+    {% elif max_consumption > 200 %}
+        <h3>🟡 Moderate Energy Consumption</h3>
+        <p>
+            Your highest predicted consumption is
+            <strong>{{ max_consumption }} Wh</strong>.
+            Your energy usage is moderate, but efficient usage
+            of appliances can help reduce consumption.
+        </p>
+
+    {% else %}
+        <h3>✅ Normal Energy Consumption</h3>
+        <p>
+            Your highest predicted consumption is
+            <strong>{{ max_consumption }} Wh</strong>.
+            Your current energy usage appears to be within
+            a normal range.
+        </p>
+    {% endif %}
+
+    <p>
+        <strong>Average Consumption:</strong>
+        {{ avg_consumption }} Wh
+    </p>
+
+    <p>
+        <strong>Estimated Average Cost:</strong>
+        ₹{{ avg_cost }}
+    </p>
+</div><div class="dashboard-info">
+    <h2>⚡ Energy Efficiency Score</h2>
+
+    {% if max_consumption <= 200 %}
+        <h3>🟢 90/100 — Excellent</h3>
+        <p>Your energy consumption is very efficient.</p>
+
+    {% elif max_consumption <= 350 %}
+        <h3>🟡 70/100 — Moderate</h3>
+        <p>Your energy usage is moderate. Small changes can improve efficiency.</p>
+
+    {% else %}
+        <h3>🔴 50/100 — Needs Improvement</h3>
+        <p>Your energy consumption is relatively high. Try reducing unnecessary appliance usage.</p>
+    {% endif %}
+
+    <p>
+        <strong>AI Recommendation:</strong>
+        Use high-power appliances efficiently and avoid unnecessary usage
+        to reduce overall energy consumption and cost.
+    </p>
+</div>
+
+</body>
+
+</html>

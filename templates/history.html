@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Prediction History - SmartEnergy AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>⚡ SmartEnergy AI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+    </div>
+
+</nav>
+
+
+<div class="history-container">
+
+    <h1>Prediction History</h1>
+
+    <p class="subtitle">
+        View your previous AI energy consumption predictions
+    </p>
+
+
+    {% if predictions %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Lights</th>
+                    <th>Indoor Temp.</th>
+                    <th>Indoor Humidity</th>
+                    <th>Outdoor Temp.</th>
+                    <th>Outdoor Humidity</th>
+                    <th>Wind Speed</th>
+                    <th>Consumption</th>
+                    <th>Cost</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for row in predictions %}
+
+                <tr>
+
+                    <td>{{ row[1] }}</td>
+
+                    <td>{{ row[2] }}</td>
+
+                    <td>{{ row[3] }} °C</td>
+
+                    <td>{{ row[4] }} %</td>
+
+                    <td>{{ row[5] }} °C</td>
+
+                    <td>{{ row[6] }} %</td>
+
+                    <td>{{ row[7] }}</td>
+
+                    <td>
+                        <strong>{{ "%.2f"|format(row[8]) }} Wh</strong>
+                    </td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(row[9]) }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-history">
+
+        <h2>No predictions yet</h2>
+
+        <p>
+            Make your first energy prediction to see it here.
+        </p>
+
+        <a href="/predict" class="button">
+            Make Prediction
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Energy Prediction - SmartEnergy AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>⚡ SmartEnergy AI</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/predict">Predict</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+    </div>
+</nav>
+
+
+<div class="prediction-page">
+
+    <div class="prediction-header">
+
+        <p class="tag">🤖 MACHINE LEARNING PREDICTION</p>
+
+        <h1>Energy Consumption Predictor</h1>
+
+        <p>
+            Enter the current environmental and energy conditions
+            to estimate appliance energy consumption using AI.
+        </p>
+
+    </div>
+
+
+    <div class="prediction-layout">
+
+        <!-- INPUT FORM -->
+
+        <div class="prediction-form-card">
+
+            <h2>Enter Conditions</h2>
+
+            <form method="POST">
+
+                <div class="input-group">
+
+                    <label>💡 Lights Energy</label>
+
+                    <input
+                        type="number"
+                        name="lights"
+                        step="0.1"
+                        min="0"
+                        placeholder="Example: 30"
+                        required
+                    >
+
+                    <small>Energy used by lights in Wh</small>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>🌡️ Indoor Temperature</label>
+
+                    <input
+                        type="number"
+                        name="temperature"
+                        step="0.1"
+                        placeholder="Example: 20"
+                        required
+                    >
+
+                    <small>Indoor temperature in °C</small>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>💧 Indoor Humidity</label>
+
+                    <input
+                        type="number"
+                        name="humidity"
+                        step="0.1"
+                        min="0"
+                        max="100"
+                        placeholder="Example: 45"
+                        required
+                    >
+
+                    <small>Indoor humidity percentage</small>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>🌤️ Outdoor Temperature</label>
+
+                    <input
+                        type="number"
+                        name="outdoor_temperature"
+                        step="0.1"
+                        placeholder="Example: 15"
+                        required
+                    >
+
+                    <small>Outdoor temperature in °C</small>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>💧 Outdoor Humidity</label>
+
+                    <input
+                        type="number"
+                        name="outdoor_humidity"
+                        step="0.1"
+                        min="0"
+                        max="100"
+                        placeholder="Example: 60"
+                        required
+                    >
+
+                    <small>Outdoor humidity percentage</small>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>💨 Wind Speed</label>
+
+                    <input
+                        type="number"
+                        name="windspeed"
+                        step="0.1"
+                        min="0"
+                        placeholder="Example: 4"
+                        required
+                    >
+
+                    <small>Outdoor wind speed</small>
+
+                </div>
+
+
+                <button type="submit">
+                    ⚡ Predict Consumption
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- INFORMATION CARD -->
+
+        <div class="prediction-info">
+
+            <div class="info-icon">🤖</div>
+
+            <h2>How AI Predicts Energy</h2>
+
+            <p>
+                SmartEnergy AI uses a trained
+                <strong>Random Forest Machine Learning model</strong>
+                to analyze the conditions you provide.
+            </p>
+
+
+            <div class="info-item">
+
+                <strong>01</strong>
+
+                <span>
+                    Environmental conditions are collected.
+                </span>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <strong>02</strong>
+
+                <span>
+                    The ML model analyzes the input data.
+                </span>
+
+            </div>
+
+
+            <div class="info-item">
+
+                <strong>03</strong>
+
+                <span>
+                    Energy consumption is predicted.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    {% if prediction %}
+
+    <div class="prediction-result">
+
+        <p class="result-label">⚡ AI PREDICTION RESULT</p>
+
+        <h2>{{ prediction }} Wh</h2>
+
+        <p>Predicted Appliance Energy Consumption</p>
+
+
+        <div class="result-stats">
+
+            <div>
+
+                <strong>₹{{ bill }}</strong>
+
+                <span>Estimated Cost</span>
+
+            </div>
+
+
+            <div>
+
+                <strong>{{ status }}</strong>
+
+                <span>Energy Status</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-actions">
+
+            <a href="/dashboard" class="button">
+                📊 View Dashboard
+            </a>
+
+            <a href="/history" class="button secondary">
+                🗄️ View History
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<footer>
+
+    <p>
+        © 2026 SmartEnergy AI | Machine Learning Mini Project
+    </p>
+
+</footer>
+
+</body>
+
+</html>
