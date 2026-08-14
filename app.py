@@ -1,10 +1,18 @@
 from flask import Flask, render_template, request
+
 import pandas as pd
 import joblib
 import sqlite3
+import os
 from datetime import datetime
 
 app = Flask(__name__)
+
+# Database path
+if os.environ.get("VERCEL"):
+    DB_PATH = "/tmp/smartenergy.db"
+else:
+    DB_PATH = "smartenergy.db"
 
 # Load trained ML model
 model = joblib.load("model/energy_model.pkl")
@@ -13,7 +21,7 @@ features = joblib.load("model/features.pkl")
 
 # Create database
 def create_database():
-    conn = sqlite3.connect("smartenergy.db")
+    conn = sqlite3.connect(DB_PATH)
 
     conn.execute("""
         CREATE TABLE IF NOT EXISTS predictions (
@@ -83,7 +91,7 @@ def predict():
         status = "High Consumption"
 
     # Save prediction in database
-    conn = sqlite3.connect("smartenergy.db")
+    conn = sqlite3.connect(DB_PATH)
 
     conn.execute("""
         INSERT INTO predictions
@@ -125,8 +133,7 @@ def predict():
 # Prediction history
 @app.route("/history")
 def history():
-
-    conn = sqlite3.connect("smartenergy.db")
+    conn = sqlite3.connect(DB_PATH) 
 
     predictions = conn.execute("""
         SELECT *
@@ -144,7 +151,7 @@ def history():
 @app.route("/dashboard")
 def dashboard():
 
-    conn = sqlite3.connect("smartenergy.db")
+    conn = sqlite3.connect(DB_PATH)
 
     # Total predictions
     total_predictions = conn.execute(
